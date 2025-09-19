@@ -1,0 +1,69 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Add Employee</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
+          integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l"
+          crossorigin="anonymous" />
+</head>
+<body>
+
+<div class="container">
+
+    <h3>Dodaj gre</h3>
+    <hr/>
+
+    <form th:action="@{/saveGra}" th:object="${gra}" method="POST">
+        <div style="text-align:center;" class="container">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <tbody>
+                    <tr style="background-color:black;"><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    <tr>
+                        <td colspan="2"><label> Nazwa gry: </label></td>
+                        <td colspan="6"><input type="text" th:field="*{nazwa_gry}"  value=""/></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><label> Ilość graczy: </label></td>
+                        <td colspan="3"><input type="text" th:field="*{min_graczy}"  value=""/></td>-
+                        <td colspan="3"><input type="text" th:field="*{max_graczy}"  value=""/></td>
+                    </tr>
+                    <tr><td colspan="2"><label> Czas gry: </label></td>
+                        <td colspan="3"><input type="text" th:field="*{min_czas}"  value=""/></td>-
+                        <td colspan="3"><input type="text" th:field="*{max_czas}"  value=""/></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><label> Wiek: </label></td>
+                        <td colspan="6"><input type="text" th:field="*{wiek}"  value=""/></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><label> Opłaty (koszt, kaucja, kara): </label></td>
+                        <td colspan="2"><input type="text" th:field="*{koszt}"  value=""/></td>
+                        <td colspan="2"><input type="text" th:field="*{kaucja}"  value=""/></td>
+                        <td colspan="2"><input type="text" th:field="*{kara}"  value=""/></td></tr>
+                    <tr>
+                        <td colspan="2"><label> Wydawca: </label></td>
+                        <td colspan="1">
+                            <select class="form-control" id="dropDownList2" th:field="*{wydawca}">
+                                <option value="0">Wydawca</option>
+                                <option th:each="option : ${wydawca}" th:value="${option.nazwa_wydawcy}" th:text="${option.nazwa_wydawcy}"></option>
+                            </select>
+                        </td>
+
+        <tr style="background-color:black;"><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        <button type="submit" class="btn btn-primary col-2">Zapisz</button>
+        <input type="hidden" th:field="*{id}" />
+        </div>
+    </form>
+    <hr/>
+    <a th:href="@{/print_all_gry}">Back to list</a>
+</div>
+
+</body>
+</html>

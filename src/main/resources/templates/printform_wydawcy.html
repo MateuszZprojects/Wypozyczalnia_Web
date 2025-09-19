@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+    <title>Lista transakcji</title>
+</head>
+
+<body>
+
+
+<div class="container">
+    <h4>   <strong th:text="${header}"/>  </h4>
+
+</div>
+
+
+<div class="container">
+    <div class="table-responsive">
+        <a th:href="@{/addWydawca}" class="btn btn-primary">Dodaj wydawce</a>
+        <table class="table table-bordered">
+            <thead>
+            <tr  class="active">
+                <th>Nazwa</th>
+                <th></th>
+            </tr>
+
+            </thead>
+            <tbody>
+            <tr th:each ="wydawca : ${wydawca}">
+                <td> <b  th:utext="${wydawca.nazwa_wydawcy}">...</b> </td>
+                <td>
+                    <a th:href="@{/updateWydawca(id=${wydawca.id})}" class="btn btn-info">Update</a>
+
+                    <a th:href="@{/deleteWydawca(id=${wydawca.id})}" class="btn btn-danger ml-2">Delete</a>
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/index.html">Strona główna </a>
+
+</div>
+
+
+</body>
+</html>
+

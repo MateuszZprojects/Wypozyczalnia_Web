@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+    <title>Lista transakcji</title>
+</head>
+
+<body>
+
+
+<div class="container">
+    <h4>   <strong th:text="${header}"/>  </h4>
+
+</div>
+
+
+<div class="container">
+    <div class="table-responsive">
+        <a th:href="@{/addWydarzenie}" class="btn btn-primary">Dodaj wydarzenie</a>
+        <table class="table table-bordered">
+            <thead>
+            <tr  class="active">
+                <th>Nazwa</th>
+                <th>Data</th>
+                <th>Miasto</th>
+                <th>Adres</th>
+                <th></th>
+            </tr>
+
+            </thead>
+            <tbody>
+            <tr th:each ="wydarzenie : ${wydarzenie}">
+                <td> <b  th:utext="${wydarzenie.nazwa_wydarzenia}">...</b> </td>
+                <td> <b  th:utext="${wydarzenie.data}">...</b> </td>
+                <td> <b  th:utext="${wydarzenie.miasto}">...</b>, <b th:utext="${wydarzenie.poczta}">...</b> </td>
+                <td> <b  th:utext="${wydarzenie.ulica}">...</b>, <b th:utext="${wydarzenie.adres}">...</b> </td>
+                <td>
+                    <a th:href="@{/updateWydarzenie(id=${wydarzenie.id})}" class="btn btn-info">Update</a>
+
+                    <a th:href="@{/deleteWydarzenie(id=${wydarzenie.id})}"  th:disabled="${wydarzenie.id eq 3}" class="btn btn-danger ml-2">Delete</a>
+                </td>
+
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/index.html">Strona główna </a>
+
+</div>
+
+
+</body>
+</html>
+
